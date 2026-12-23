@@ -4,133 +4,135 @@
 
 A “perfect being” here means a bearer of every property we designate as positive. Suppose each property has a bearer and any two profiles can be combined. Then our restricted saturation assumption is equivalent to the existence of a perfect being. The choice of positive properties remains open.
 
-[Spinoza.lean](Spinoza.lean) contains the longer experiment, from Spinoza through Leibniz and Gödel to model theory. Run `lake build` to check everything. Detailed notes below are in German.
+[Spinoza.lean](Spinoza.lean) contains the longer experiment, from Spinoza through Leibniz and Gödel to model theory. Run `lake build` to check everything.
 
-[Lateinischer Text der Ethik, Teil I](https://homepages.uc.edu/~martinj/Spinoza_&_Hobbes/Latin/Ethica.pdf#page=4) · [Lean-Quelltext](Spinoza.lean)
+## Spinoza’s Ethics, Part I
 
-Mit `lake build` alle Beweise prüfen. Lean 4.36.0 genügt.
+[Latin text](https://homepages.uc.edu/~martinj/Spinoza_&_Hobbes/Latin/Ethica.pdf#page=4) · [Lean source](Spinoza.lean)
 
-| Satz | Rekonstruktion | Voraussetzungen |
+D refers to a definition, A to an axiom and P to a proposition. The last column identifies the premises and interpretive choices behind each proof.
+
+| Proposition | Reconstruction | Assumptions |
 | --- | --- | --- |
-| I, P1 | Die Substanz geht ihren Affektionen von Natur aus voraus. | D3, D5 und die Deutung von Vorrang als asymmetrische begriffliche Abhängigkeit |
-| I, P2 | Substanzen ohne gemeinsames Attribut haben nichts gemeinsam. | Zusatzannahme `attributeBridge` |
-| I, P3 | Dinge ohne Gemeinsamkeit können einander nicht verursachen. | A4 und A5 in der für P3 benötigten Form |
+| I | A substance is prior in nature to its affections. | D3 and D5, with priority understood as asymmetric conceptual dependence. |
+| II | Substances with disjoint attributes have nothing in common. | An additional premise called `attributeBridge`. |
+| III | Things with nothing in common cannot cause one another. | The relevant parts of A4 and A5. |
 
-## Was das Gegenmodell zeigt
+### What the countermodel shows
 
-In `pair` hat jede der beiden Substanzen genau ein eigenes Attribut. Ihr Begriff setzt jeweils nur sich selbst voraus. Die Relation „etwas gemeinsam haben“ gilt dennoch für beide. Lean prüft in `counterexample`, dass diese Belegung D3 sowie die modellierten Fassungen von A4 und A5 erfüllt und den Schluss von P2 verletzt.
+In `pair`, each of two substances has exactly one attribute of its own. Each concept presupposes only itself. Yet the relation “has something in common with” holds between them. The theorem `counterexample` verifies that this interpretation satisfies D3 and the modeled versions of A4 and A5 while violating the conclusion of P2.
 
-Die Brückenannahme ist konstruktiv hinreichend und klassisch im Wesentlichen eine Umformulierung von P2. Der eigentliche Begründungsschritt bleibt offen. Dafür wäre zu klären, welche Gemeinsamkeiten Spinoza meint und wie sie mit dem Wesen einer Substanz gemäß D4 zusammenhängen. Das Modell behandelt Attribute bislang als einfache Zuordnungen. Es bildet weder D4 noch das gesamte Axiomensystem ab.
+The bridge premise says that any commonality between two substances must appear as a shared attribute. It suffices constructively. In classical logic it essentially restates P2. The open question is which commonalities Spinoza has in mind and how they relate to essence under D4. The countermodel treats attributes as simple assignments and covers only part of the axiom system.
 
-## Fortsetzung bis XI
+### Propositions IV–XI
 
-| Satz | Ergebnis im Modell | Entscheidende Lesart oder Zusatzannahme |
+| Proposition | Result in the model | Key interpretation or extra premise |
 | --- | --- | --- |
-| IV | Verschiedenheit in Attributen oder Affektionen | Beide Merkmalslisten zusammen bestimmen die Identität. A1 allein genügt dafür nicht. |
-| V | Ein gemeinsames Attribut identifiziert zwei Substanzen | Ein Attribut bestimmt das gesamte Attributprofil. Dieses bestimmt bei Substanzen auch die Affektionen. Das ist stärker als das bloße Absehen von Affektionen. |
-| VI | Keine Substanz verursacht eine andere | II, III und V. Das Korollar folgt unabhängig davon unmittelbar aus D3 und A4. |
-| VII | Die Essenz jeder Substanz schließt Existenz ein | Jede Substanz ist Ursache ihrer selbst oder hat eine fremde Ursache. Das Korollar schließt die zweite Möglichkeit aus. |
-| VIII | Keine Substanz ist in ihrer Art endlich | Ein Begrenzer einer Substanz ist selbst Substanz. Gleichartigkeit heißt hier gemeinsames Attribut. V genügt dann. |
-| IX | Reichere Substanzen haben mehr Attribute | Definitionsnahe Lesart für Substanzen mit echter Mengeninklusion. Keine unabhängige Messung von Realität oder Kardinalität. |
-| X | Ein Attribut setzt kein fremdes Ding voraus | Begriffliche Abhängigkeiten des Attributs übertragen sich auf seine Substanz. Beziehungen zwischen Attributen selbst sind nicht modelliert. |
-| XI | Für jeden Gegenstand gemäß D6 ist Nichtexistenz undenkbar | Drei Beweiswege, jeweils unter der Voraussetzung eines D6-Kandidaten. |
+| IV | Distinct things differ in attributes or affections. | The two profiles together determine identity. A1 alone does not supply this criterion. |
+| V | Two substances sharing an attribute are identical. | One attribute determines the entire attribute profile, which in turn determines the affections of a substance. This goes beyond disregarding affections. |
+| VI | One substance cannot produce another. | P2, P3 and P5. The corollary also follows directly from D3 and A4. |
+| VII | The essence of a substance entails existence. | A substance either causes itself or has an external cause. The corollary to P6 rules out the latter. |
+| VIII | No substance is finite in its kind. | Whatever limits a substance is itself a substance. Things of the same kind share an attribute, so P5 applies. |
+| IX | A substance with more reality has more attributes. | Richness means strict inclusion of essential features. This gives no independent measure of reality or cardinality. |
+| X | An attribute presupposes no other thing. | Conceptual dependencies of an attribute transfer to its substance. Dependencies between attributes are outside this model. |
+| XI | For anything satisfying D6, nonexistence is inconceivable. | Each of the three proofs starts with a candidate satisfying D6. |
 
-### Reichweite
+### Scope
 
-D1–D8 und A1–A7 sind in ausgewählten Lesarten erfasst. D4 behandelt die Wahrnehmung des Intellekts als gegeben. D6 verlangt alle positiven Attribute und eine injektive Folge davon. D7 erfasst nur Freiheit, D8 abstrahiert von der Zeit. A3 fasst die Notwendigkeit im Prädikat `follows` zusammen. A6 lässt die Übereinstimmung mit dem Gegenstand uninterpretiert. Die Sätze nehmen jeweils nur ihre eigenen Voraussetzungen entgegen.
+The model uses selected readings of D1–D8 and A1–A7. D4 takes intellectual perception as given. D6 requires all positive attributes and an injective sequence of them indexed by the natural numbers. D7 covers only freedom. D8 abstracts from time. A3 encodes necessity in `follows`. A6 leaves agreement with the object uninterpreted. Each theorem takes its own premises explicitly.
 
-### Zwei Modelle für XI
+### Two models for XI
 
-Der Gegenstandsbereich enthält Begriffskandidaten. Notwendigkeit wird als Undenkbarkeit der Abwesenheit gelesen. Nur der dritte Beweis führt tatsächliche Existenz als eigene Voraussetzung ein.
+The domain contains conceptual candidates. Necessity means that absence is inconceivable. Only the third proof introduces actual existence as a separate premise.
 
-In beiden Modellen erfüllt die einzige Substanz die Voraussetzungen von VII. Im ersten Modell besitzt sie nur Attribut 0, im zweiten alle natürlichen Zahlen als Attribute. Lean prüft die gemeinsamen Voraussetzungen von XI mit `premises`, den fehlenden D6-Kandidaten mit `withoutGod` und den positiven Fall mit `withGod`. Das sind Modelle der für diesen Schluss verwendeten Voraussetzungen, keine Konsistenzprüfung der gesamten Ethik.
+Both models contain one substance satisfying the premises of P7. In one model it has only attribute 0. In the other it has every natural number as an attribute. Lean checks the common premises in `premises`, the absence of a D6 candidate in `withoutGod` and the positive case in `withGod`. These examples test the premises used in the inference. They do not establish the consistency of the entire *Ethics*.
 
-`p11Exists` benötigt ausdrücklich einen D6-Kandidaten. Ob eine solche Essenz überhaupt möglich ist, bleibt philosophisch offen.
+The first proof uses P7 and A7. The existential version, `p11Exists`, explicitly requires a D6 candidate. Whether such an essence is possible remains open.
 
-### XI, die beiden Alternativbeweise
+### The two alternative proofs of XI
 
-[Lateinischer Text, beide Abschnitte „Aliter“](https://homepages.uc.edu/~martinj/Spinoza_%26_Hobbes/Latin/Ethica.pdf#page=8)
+See the [two passages headed “Aliter”](https://homepages.uc.edu/~martinj/Spinoza_%26_Hobbes/Latin/Ethica.pdf#page=8).
 
-**Zweiter Beweis** (`p11Second`). Denkbare Nichtexistenz einer Substanz verlangt im Modell entweder einen inneren Widerspruch oder ein äußeres Hindernis durch eine Substanz anderer Natur. „Andere Natur“ wird als disjunkte Attributmenge gelesen. Der Ausschluss eines gleichartigen Hindernisses steckt bereits in dieser Fallaufteilung. Widerspruchsfreiheit Gottes ist eine eigene Prämisse. Ein äußeres Hindernis verlangt eine Gemeinsamkeit, die II ausschließt. Dieser Weg verwendet weder VII noch A7, übernimmt aber die Zusatzannahme von II.
+**Second proof.** In `p11Second`, conceivable absence requires an internal contradiction or an external obstacle from a substance of a different nature. Different natures have disjoint attributes in this reading. The case split already excludes obstacles of the same nature. Divine consistency is a separate premise. An external obstacle would require something in common, which P2 rules out. This proof inherits the bridge premise of P2 and uses neither P7 nor A7.
 
-**Dritter Beweis** (`p11Third`). Von etwas tatsächlich Existierendem führt A1 zu einem Träger. Dass dieser eine Substanz ist, wird zusätzlich verlangt. VII und A7 liefern dessen Notwendigkeit. Könnte Gott fehlen, wäre der Träger mächtiger als Gott. Das widerspricht der vorausgesetzten maximalen Macht Gottes. Die Machtregel verallgemeinert Spinozas Vergleich auf beliebige notwendige und möglicherweise fehlende Dinge. Eine eigene Unterscheidung zwischen endlichen und unendlichen Trägern entfällt dadurch.
+**Third proof.** In `p11Third`, A1 leads from something actually existing to a bearer. An extra premise makes that bearer a substance. P7 and A7 establish its necessity. If God could be absent, the bearer would be more powerful than God, contradicting divine maximal power. The power rule generalizes Spinoza’s comparison to any necessary being and any being that could be absent. It therefore bypasses a separate distinction between finite and infinite bearers.
 
-Das Prädikat `actual` dient nur als Ausgangspunkt des dritten Wegs. In dieser Lesart folgt aus notwendiger Existenz keine separate Aussage über `actual`. Da D6 bereits Substanzsein fordert, wäre der erste Beweis mit den Voraussetzungen des dritten ebenfalls möglich. Der Code führt den Machtvergleich dennoch explizit aus.
+The predicate `actual` supplies the starting point. Necessary existence alone yields no separate claim about `actual`. Since D6 already requires substancehood, the first proof would also work under the third proof’s premises. The code follows the power argument explicitly.
 
-`secondInOne` und `thirdInOne` prüfen beide Wege für die Ein-Gegenstand-Modelle. Im Modell mit nur Attribut 0 gibt es eine tatsächlich existierende Substanz, aber keinen D6-Kandidaten. Im Modell mit allen Attributen ist die Voraussetzung erfüllt.
+The theorems `secondInOne` and `thirdInOne` check both arguments in the single-object models. The model with only attribute 0 has an actual substance but no D6 candidate. The model with every attribute supplies one.
 
-## Der fehlende Zeuge für XI
+## The missing witness for XI
 
-`p11Modal` konstruiert einen D6-Kandidaten, ohne ihn als Parameter zu verlangen. Das ist eine eigene Erweiterung der Rekonstruktion. Alle Welten sind gegenseitig erreichbar. Der Gegenstandsbereich, Substanzsein und Attribute bleiben fest. Nur die Existenz eines Gegenstands darf je nach Welt variieren. Denkbare Abwesenheit bedeutet Fehlen in mindestens einer Welt.
+The theorem `p11Modal` constructs a D6 candidate. This extension of the reconstruction uses mutually accessible worlds, a fixed domain and rigid substancehood and attributes. Only existence may vary across worlds. Conceivable absence means absence in at least one world.
 
-1. Wähle ein Bezugsattribut a aus der vorausgesetzten unendlichen Folge positiver Attribute. Für jedes b soll es eine Welt geben, in der eine Substanz a und b zusammen trägt. Welt und Träger dürfen zunächst von b abhängen.
-2. Für b = a erhält man einen Träger s. Nach V ist jeder weitere Träger von a mit s identisch, auch über Weltgrenzen hinweg. Also trägt s sämtliche Attribute.
-3. Unter der zusätzlichen Voraussetzung, dass alle Attribute ewige und unendliche Wesen ausdrücken, erfüllt s D6. Der erste Beweis von XI schließt nun jede Welt aus, in der s fehlt.
+1. Choose an anchor attribute *a* from the assumed infinite sequence of positive attributes. For each *b*, some world must contain a substance bearing both *a* and *b*. The world and substance may initially depend on *b*.
+2. Taking *b = a* gives a bearer *s*. By P5 every bearer of *a* is identical to *s*, even across worlds. Thus *s* bears every attribute.
+3. Assuming all attributes express eternal and infinite essences, *s* satisfies D6. The first proof of XI now rules out any world in which *s* is absent.
 
-**Grenze des Arguments.** `compatibilityIff` beweist beide Richtungen. Unter der weltübergreifenden Eindeutigkeit aus V ist die neue Annahme äquivalent zur möglichen Existenz einer Substanz mit allen Attributen. Die modale Semantik allein liefert sie nicht. Die Notwendigkeit stammt aus VII und A7 über den ersten Beweis von XI.
+**Limit of the argument.** The theorem `compatibilityIff` proves both directions. Given cross-world uniqueness under P5, compatibility with the anchor is equivalent to the possible existence of a substance bearing every attribute. Modal semantics alone does not provide that compatibility. Necessity comes from P7 and A7 through the first proof of XI.
 
-**Gegenprobe.** In `individuallyPossible` trägt die Substanz n genau das Attribut n. Alle Substanzen existieren in der einzigen Welt. Jedes Attribut ist realisiert und V gilt, doch kein Träger vereint 0 und 1. `modalExample` prüft den positiven Fall in zwei Welten mit einer einzigen, überall existierenden Substanz und allen natürlichen Zahlen als Attributen.
+**Countermodel.** In `individuallyPossible`, substance *n* bears exactly attribute *n*. All substances exist in the only world. Every attribute has a bearer and P5 holds, yet no bearer combines 0 and 1. The positive example `modalExample` uses two worlds and one substance that exists everywhere and bears every natural number as an attribute.
 
-## Leibniz und die Verträglichkeit der Vollkommenheiten
+## Leibniz and the compatibility of perfections
 
-Ausgangspunkt ist [Leibniz, *Quod ens perfectissimum existit* (1676), englische Übersetzung](https://www.leibniz-translations.com/perfectbeing). Die Verbindung mit Spinozas V und XI ist ein eigener Rekonstruktionsversuch.
+The starting point is [Leibniz’s *Quod ens perfectissimum existit* (1676), in English](https://www.leibniz-translations.com/perfectbeing). Combining it with Spinoza’s P5 and P11 is an experiment in this project.
 
-Die Sprache kennt Grundbegriffe, Negation und Konjunktion. Einfachheit schließt Zusammensetzung durch Konjunktion aus, Positivität jede Negation. Unbegrenztheit wird Grundbegriffen separat zugeschrieben. Die Zuordnung von Spinozas Attributen zu solchen Vollkommenheiten ist eine Annahme.
+The language has primitive concepts, negation and conjunction. Simplicity rules out composition by conjunction. Positivity excludes negation. Being unlimited is a separate predicate on primitive concepts. Treating Spinoza’s attributes as perfections in this sense is an assumption.
 
-* `noClash` schließt einen direkten oder durch Zerlegung erkennbaren Widerspruch aus. Unbegrenztheit wird dafür nicht gebraucht.
-* `completeAnalysis` verlangt, dass jedes Paar ohne möglichen gemeinsamen Substanzträger einen solchen Widerspruch aufweist. Das ist eine starke Zusatzannahme über die zulässigen Welten und Träger.
-* `p11Leibniz` leitet damit die Verträglichkeit her und wendet den modalen Beweis an.
-* `countermodel` ordnet jeder Zahl einen positiven, einfachen, als unbegrenzt gesetzten Grundbegriff zu. Jeder hat einen eigenen Träger. Die Begriffe 0 und 1 widersprechen sich syntaktisch nicht, besitzen aber keinen gemeinsamen Träger.
-* `analysisIff` zeigt für mindestens ein Attribut, ausschließlich Vollkommenheiten und weltübergreifende Eindeutigkeit gemäß V die Äquivalenz der Vollständigkeitsannahme mit einem möglichen Gesamtträger. Das betrifft diese eingeschränkte Sprache und Semantik. Es ist kein allgemeines Urteil über Leibniz’ Metaphysik.
+- `noClash` rules out contradictions detectable directly or by decomposing concepts. It does not need unlimitedness.
+- `completeAnalysis` requires every pair without a possible common substance to exhibit such a contradiction. This strongly constrains the admissible worlds and bearers.
+- `p11Leibniz` derives compatibility and applies the modal proof.
+- `countermodel` assigns each natural number a simple, positive primitive concept stipulated to be unlimited. Each has its own bearer. Concepts 0 and 1 have no syntactic conflict and no common bearer.
+- `analysisIff` assumes at least one attribute, that every attribute is a perfection, and cross-world uniqueness under P5. Under these conditions, completeness of analysis is equivalent to the possibility of a universal bearer. This conclusion is specific to the language and semantics used here.
 
-## Gödel in Scotts Fassung
+## Gödel’s argument in Scott’s version
 
-Vorlage ist [Abbildung 1 bei Benzmüller und Woltzenlogel Paleo](https://www.mi.fu-berlin.de/inf/groups/ag-ki/publications/Ontological-Model-Collapse/B15.pdf#page=2). Wie zuvor sind alle Welten gegenseitig erreichbar. Der Bereich der Individuen bleibt konstant. Eigenschaften sind beliebige Prädikate über Welt und Individuum.
+The formalization follows [Figure 1 in Benzmüller and Woltzenlogel Paleo](https://www.mi.fu-berlin.de/inf/groups/ag-ki/publications/Ontological-Model-Collapse/B15.pdf#page=2). Worlds remain mutually accessible and the domain is constant. Properties may be arbitrary predicates on worlds and individuals.
 
-A1 ordnet von einer Eigenschaft und ihrem Gegenteil genau eine als positiv ein. A2 schließt Positivität unter notwendiger Implikation ab. A3 erklärt Gottähnlichkeit für positiv, A4 macht Positivität weltunabhängig. A5 erklärt notwendige Existenz für positiv. Diese bedeutet hier, dass jedes Wesen eines Individuums in jeder Welt einen Träger hat.
+A1 makes exactly one of a property and its negation positive. A2 closes positivity under necessary implication. A3 makes Godlikeness positive. A4 makes positivity independent of the world. A5 makes necessary existence positive. Here an individual has necessary existence if every essence of that individual has a bearer in every world.
 
-| Rekonstruktion | Wie kommt der Zeuge zustande? | Modaler Kollaps |
+| Reconstruction | How the proof obtains a witness | Modal collapse |
 | --- | --- | --- |
-| Spinoza mit modaler Erweiterung | Verträglichkeit mit einem Bezugsattribut und weltübergreifende Eindeutigkeit | Gegenmodell |
-| Leibniz mit Spinoza V und XI | Vollständige Begriffsanalyse liefert Verträglichkeit | Dasselbe Gegenmodell |
-| Gödel–Scott | A1–A3 liefern einen möglichen Gottähnlichen. A4 und A5 ermöglichen den Übergang zur Notwendigkeit. | Beweis für alle Weltprädikate |
+| Modal extension of Spinoza | Compatibility with an anchor and cross-world uniqueness | Countermodel |
+| Leibniz with Spinoza V and XI | Complete conceptual analysis supplies compatibility | Same countermodel |
+| Gödel–Scott | A1–A3 give a possible Godlike individual. A4 and A5 yield necessity. | Proven for every predicate on worlds |
 
-Das Ergebnis bei Scott ist „in jeder Welt gibt es einen Gottähnlichen“. Die anderen beiden Beweise liefern einen festen, überall existierenden Träger. Die Gottesbegriffe sind verschieden. Der gemeinsame Test ist allein `Collapse`. Im Zweiweltenmodell variiert eine frei gewählte Aussage über die Welt, keine Eigenschaft der Spinoza-Substanz. Das entscheidet nicht die historische Frage nach Spinozas Notwendigkeitslehre.
+Scott’s result says that every world contains a Godlike individual. The other proofs give a fixed bearer existing everywhere. The definitions of God differ. The shared test is `Collapse`, the claim that every truth is necessary. In the two-world countermodel, an arbitrary proposition about the world varies while the substance’s attributes remain fixed. This leaves the historical question of Spinoza’s necessitarianism open.
 
-`singleton` realisiert alle fünf Axiome in einer Welt. In `withoutA5` ist eine Eigenschaft genau dann positiv, wenn sie in der ausgezeichneten Welt auf das einzige Individuum zutrifft. A1–A4 gelten. A5 scheitert, Gottähnlichkeit kommt nur in dieser Welt vor und der Kollaps bleibt aus. Damit reichen A1–A4 allein für keines der beiden Ergebnisse.
+The model `singleton` satisfies all five axioms in one world. In `withoutA5`, a property is positive exactly when it holds of the sole individual in a designated world. A1–A4 hold, A5 fails, Godlikeness occurs only in that world and collapse fails. A1–A4 alone therefore force neither result.
 
-## Anderson, Fitting und eine eigene Variante
+## Anderson, Fitting and an alternative based on profiles
 
-Orientierung geben [Benzmüller und Fuenmayor](https://www.mi.fu-berlin.de/inf/groups/ag-ki/publications/Ontological-Arguments/C74.pdf) und [Benzmüllers Vorlesung zu Fitting](https://christoph-benzmueller.de/papers/2019-Edinburgh.pdf#page=126). Die Rekonstruktionen verwenden weiterhin einen konstanten Individuenbereich und universelle Erreichbarkeit. Quantifikation über Individuen ist hier kein separates Prädikat tatsächlicher Existenz.
+These reconstructions draw on [Benzmüller and Fuenmayor](https://www.mi.fu-berlin.de/inf/groups/ag-ki/publications/Ontological-Arguments/C74.pdf) and [Benzmüller’s lecture on Fitting](https://christoph-benzmueller.de/papers/2019-Edinburgh.pdf#page=126). They retain a constant domain and universal accessibility. Quantifying over individuals introduces no separate predicate of actual existence.
 
-* Anderson schwächt A1 ab. Ein Gottähnlicher hat genau die positiven Eigenschaften notwendig. A1–A3 liefern einen möglichen Gottähnlichen. Da Gottähnlichkeit selbst positiv ist, besitzt er sie überall. A4 und A5 gehören zum getesteten Modell, werden in diesem Beweis aber nicht benutzt.
-* Fitting wird auf den extensionalen Kern reduziert. Positivität bewertet Mengen von Individuen. A3 verlangt die Positivität der jeweiligen Extension der Gottähnlichkeit in jeder Welt. Schon A1–A3 verhindern eine leere Extension. Eine separate Rekonstruktion von Fittings Essenzlehre und A5 entfällt in dieser vereinfachten Variante.
-* Profiles vergleicht Individuen nach Inklusion ihrer positiven Eigenschaften. Jedes ausgewählte Merkmal kommt irgendwo vor und bleibt beim selben Träger weltübergreifend erhalten. Zwei Profile haben eine gemeinsame obere Schranke. Mindestens ein Profil ist maximal, also nicht echt erweiterbar. Kombiniert man es mit einem beliebigen anderen Profil, muss es bereits dessen Merkmale enthalten.
+- **Anderson** weakens A1. A Godlike individual necessarily possesses exactly the positive properties. A1–A3 give a possible Godlike individual. Since Godlikeness is positive, that individual possesses it everywhere. The model satisfies A4 and A5 as well, though this proof does not use them.
+- **Fitting** is reduced here to the extensional core. Positivity applies to sets of individuals. A3 requires the extension of Godlikeness to be positive in every world. A1–A3 already rule out an empty extension. This simplified variant omits a separate treatment of Fitting’s account of essence and A5.
+- **Profiles** orders individuals by inclusion of their positive properties. Each selected property occurs somewhere and stays with its bearer across worlds. Any two profiles have a common upper bound. At least one profile is maximal, meaning no profile strictly extends it. Combining it with any other profile shows that it already contains every property of the other.
 
-Alle drei Modellbeweise zeigen die Verträglichkeit mit einer kontingenten Aussage über die Welt. Die Kontingenz wird nicht erzwungen. Bei Profiles bleiben die ausgewählten positiven Eigenschaften selbst starr. Das System definiert weder die Auswahl der positiven Eigenschaften noch Eindeutigkeit oder Schöpfung.
+All three models allow a contingent proposition about the world. None forces contingency. In `Profiles`, the selected positive properties remain rigid. The system leaves their selection open and says nothing about uniqueness or creation.
 
-Ohne Maximalität liefern die Profile {0,…,n} ein Gegenmodell. Umgekehrt beweist `characterize` bei stabilen Profilen und mindestens einer Welt die Äquivalenz zwischen den vier Bedingungen zusammen und einem universellen Träger. Die Maximalitätsannahme ist also bei Geltung der übrigen Bedingungen genau so stark wie das Ziel. Der Vergleich beansprucht keine historische Neuheit oder axiomatische Minimalität.
+Without maximality, the profiles {0,…,n} form a countermodel. Conversely, `characterize` proves that for stable profiles in a nonempty space of worlds, the four conditions together are equivalent to a universal bearer. Given the other conditions, maximality is exactly as strong as the goal. The project makes no claim to historical novelty or minimality of the axioms.
 
-## Zorns Lemma statt direkter Maximalitätsannahme
+## Deriving maximality with Zorn’s lemma
 
-`zorn` beweist das Lemma für reflexive, transitive Relationen direkt mit klassischer Auswahl. Verschiedene Träger dürfen dasselbe Profil haben. Im Widerspruchsbeweis erhält jede Kette eine strikt größere Fortsetzung. Die mit derselben Auswahlfunktion wohlgeordnet aufgebauten Ketten sind Anfangsstücke voneinander. Ihre Vereinigung wäre selbst noch verlängerbar, obwohl sie jede solche Fortsetzung bereits enthält.
+The theorem `zorn` proves Zorn’s lemma for reflexive, transitive relations using classical choice. Distinct bearers may have identical profiles. The proof assumes there is no maximal element and chooses a strict extension for every chain. Well-ordered chains built with the same choice function agree up to the end of the shorter chain. Their union would itself admit an extension even though it already contains every such extension.
 
-`maximalFromChains` benötigt die Kettenbedingung in nur einer Bezugswelt. Jede nach Profilinklusion geordnete Kette muss dort einen Träger als obere Schranke besitzen. Die leere Kette ist eingeschlossen, also muss es überhaupt einen Träger geben. Die bloße Vereinigung von Merkmalsmengen liefert noch keinen Träger.
+The theorem `maximalFromChains` requires the chain condition in just one reference world. Every chain ordered by profile inclusion must have a bearer there as an upper bound. This includes the empty chain, so at least one bearer must exist. Simply taking the union of sets of properties does not supply a bearer.
 
-`chainsIff` zeigt unter A1–A3 beide Richtungen. Zorn liefert ein maximales Profil, das wegen der paarweisen Vereinbarkeit alle realisierbaren Merkmale enthält. Umgekehrt begrenzt ein universeller Träger jede Kette. Die Kettenbedingung ist damit unter A1–A3 gleich stark wie A4. `noChainBound` zeigt die Verletzung für die endlichen Anfangsstücke. Das frühere Zweiweltenmodell erfüllt die Kettenbedingung über die Rückrichtung.
+Under A1–A3, `chainsIff` proves both directions. Zorn gives a maximal profile. Pairwise compatibility then ensures it contains all attainable properties. Conversely, a universal bearer bounds every chain. The chain condition is therefore as strong as A4 under A1–A3. The theorem `noChainBound` shows how finite initial segments violate it. The earlier two-world model satisfies it by the reverse implication.
 
-## Kompaktheit für Eigenschaftsprofile
+## Compactness for property profiles
 
-`Compact.fromProfiles` leitet aus A1–A3 bei nichtleerem Trägerbereich die gemeinsame Erfüllbarkeit jeder endlichen Liste von Anforderungen her. Weder Zorn noch eine obere Schranke für unendliche Ketten werden benötigt.
+Given a nonempty domain, `Compact.fromProfiles` derives joint realizability of every finite list of requirements from A1–A3. This needs neither Zorn’s lemma nor an upper bound for infinite chains.
 
-`Compact.compactness` ist ein direkter Spezialbeweis für einstellige Prädikatenlogik ohne Gleichheit. Für jedes Paar aus Welt und Eigenschaft gibt es ein eigenes Prädikat. Variablen laufen nur über Träger. Die Sprache enthält Negation, Konjunktion und Existenzquantoren. Sie kann weder über Eigenschaftsnamen quantifizieren noch unendliche Konjunktionen bilden.
+The theorem `Compact.compactness` gives a direct proof for a fragment of first-order logic with unary predicates and no equality. Each world–property pair has its own predicate. Variables range only over bearers. The language includes negation, conjunction and existential quantification. It cannot quantify over property names or form infinite conjunctions.
 
-Die Erweiterung bettet alte Träger mit `some` ein und fügt mit `none` einen Träger aller Eigenschaften hinzu. Die Arbeit steckt in `transfer`. Jede Formel erwähnt nur endlich viele Prädikate. Wenn ein Existenzquantor im erweiterten Modell den neuen Träger als Zeugen nutzt, findet sich im alten Modell ein Träger, der bei diesen Prädikaten übereinstimmt. Die Induktion über die Formel erhält so auch Negationen und verschachtelte Quantoren, einschließlich Formeln mit alten Parametern.
+The extension embeds old bearers using `some` and adds a bearer of every property using `none`. The key step is `transfer`. Each formula mentions only finitely many predicates. When an existential quantifier uses the new bearer as a witness, an old bearer agrees on those predicates. Induction on formulas preserves truth even under negation and nested quantifiers, including formulas with parameters from the old domain.
 
-`strictExtension` prüft das Beispiel der natürlichen Zahlen mit der Eigenschaft a ≤ x. Für jedes endliche Bündel genügt dessen Maximum. Kein x erfüllt aber x + 1 ≤ x. Erst die Erweiterung hat einen universellen Träger. Die Aussage über alle Eigenschaften wird in Lean außerhalb der modellierten Sprache formuliert. Der Beweis zeigt weder Existenz im ursprünglichen Bereich noch den allgemeinen Kompaktheitssatz für beliebige Sprachen.
+The example `strictExtension` uses natural numbers with the property *a ≤ x*. Every nonempty finite collection of requirements has a maximum, yet no *x* satisfies *x + 1 ≤ x*. Only the extension has a universal bearer. Lean expresses the claim about all properties outside the modeled language. This proves neither existence in the original domain nor the general compactness theorem for arbitrary languages.
 
-## Saturiertheit und der ursprüngliche Trägerbereich
+## Saturation and the original domain
 
-`Compact.inOriginal` verwendet eine Realisierungsbedingung für endlich erfüllbare parameterfreie partielle 1-Typen der hier definierten Sprache. Für den Beweis genügt der Typ aus allen positiven Atomen. `weakerIff` zeigt nur für diese eingeschränkte positive atomare Saturiertheit die Umkehrung unter endlicher Erfüllbarkeit. Daraus folgt keine Äquivalenz mit allgemeiner modelltheoretischer Saturiertheit.
+The theorem `Compact.inOriginal` assumes that every finitely satisfiable partial one-variable type without parameters in this language is realized. The proof needs only the type consisting of all positive atoms. Given finite satisfiability, `weakerIff` proves the converse for this restricted positive atomic saturation condition. The equivalence does not extend to general model-theoretic saturation on the strength of this argument.
 
-Der eigenständige Kurzbeweis in [Saturation.lean](Saturation.lean) fasst Anforderungen als Merkmale auf. Im Hauptprojekt ist ein Merkmal das Paar aus Welt und Eigenschaft. Mit `lean Saturation.lean` lässt sich der Anhang separat prüfen. Das Gegenbeispiel verwendet P(x,a) genau dann, wenn a ≤ x.
+The standalone proof in [Saturation.lean](Saturation.lean) treats requirements as properties. In the main project, each property corresponds to a world–attribute pair. Run `lean Saturation.lean` to check the short proof independently. The counterexample takes *P(x,a)* to mean *a ≤ x*.
