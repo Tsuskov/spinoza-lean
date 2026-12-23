@@ -1,0 +1,8 @@
+name = "spinoza"
+defaultTargets = ["Spinoza"]
+
+[[lean_lib]]
+name = "Spinoza"
+
+[[lean_lib]]
+name = "Saturation"
