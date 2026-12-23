@@ -136,3 +136,15 @@ The example `strictExtension` uses natural numbers with the property *a ≤ x*. 
 The theorem `Compact.inOriginal` assumes that every finitely satisfiable partial one-variable type without parameters in this language is realized. The proof needs only the type consisting of all positive atoms. Given finite satisfiability, `weakerIff` proves the converse for this restricted positive atomic saturation condition. The equivalence does not extend to general model-theoretic saturation on the strength of this argument.
 
 The standalone proof in [Saturation.lean](Saturation.lean) treats requirements as properties. In the main project, each property corresponds to a world–attribute pair. Run `lean Saturation.lean` to check the short proof independently. The counterexample takes *P(x,a)* to mean *a ≤ x*.
+
+## The problem of evil
+
+[Epicurus.lean](Epicurus.lean) compares two readings of goodness in a modern reconstruction. The predicates describe knowledge and power only with respect to the harms under consideration. Prevention is effective by assumption.
+
+If a good agent prevents every known preventable harm, any actual harm contradicts the joint premises. If goodness allows an exception for a sufficient reason, the premises imply that every actual harm has such a reason. A single gratuitous harm would refute their conjunction. The two-harm countermodel stipulates a reason for allowing one harm and prevents the other. It makes no claim that real suffering is justified.
+
+## Game theory
+
+[Dilemma.lean](Dilemma.lean) proves that mutual defection is the unique pure Nash equilibrium of a one-shot prisoner's dilemma. Against cooperation, defection pays 5 instead of 3. Against defection, it pays 1 instead of 0. Both players would prefer mutual cooperation to mutual defection.
+
+A second experiment subtracts the same nonnegative integer fine from each defector's payoff, including when both defect. By symmetry, checking one player's deviations suffices for mutual cooperation. At a fine of 2 it becomes a Nash equilibrium. At 3 or more cooperation strictly dominates defection. Net payoffs can be negative.

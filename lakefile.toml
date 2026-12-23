@@ -1,8 +1,14 @@
 name = "spinoza"
-defaultTargets = ["Spinoza"]
+defaultTargets = ["Spinoza", "Epicurus", "Dilemma"]
 
 [[lean_lib]]
 name = "Spinoza"
 
 [[lean_lib]]
 name = "Saturation"
+
+[[lean_lib]]
+name = "Epicurus"
+
+[[lean_lib]]
+name = "Dilemma"
